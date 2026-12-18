@@ -1,0 +1,30 @@
+name: Uzum FBS Auto Supply
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'   # Har 5 daqiqada bir marta ishlaydi
+  workflow_dispatch:        # Istalgan vaqtda qo'lda ham ishga tushirish uchun
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodni yuklab olish
+        uses: actions/checkout@v4
+
+      - name: Python o'rnatish
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Kutubxona o'rnatish
+        run: pip install requests
+
+      - name: Skriptni ishga tushirish
+        env:
+          UZUM_API_TOKEN: ${{ secrets.UZUM_API_TOKEN }}
+          SHOP_ID: ${{ secrets.SHOP_ID }}
+          TARGET_BTP_ID: ${{ secrets.TARGET_BTP_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+        run: python fbs_auto.py
